@@ -88,7 +88,7 @@ You can find more information in the [`go-testing` documentation][go-testing].
 ### Example usage
 
 A minimal example of a *strongly isolated* and *parallel running* unit-test
-using the [`test`][test] package of [`go-testing`][go-testing] will simply
+using the [`test`](test) package of [`go-testing`][go-testing] will simply
 create a test function and run it via [`test.Run`][run]:
 
 ```go
@@ -224,11 +224,12 @@ multi-byte results, since these also creates additional memory allocations due
 the the copy nature of the `runtime.KeepAlive`.
 
 For more test patterns and variations have a closer look at details in the
-[test](test) package or read the [package docs][docs-test].
+[test](test) package or read the [package docs][test].
 
 [map]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Map>
 [factory]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
-[docs-test]: <https://pkg.go.dev/github.com/tkrop/go-testing/test>
+[run]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Run>
+[test]: <https://pkg.go.dev/github.com/tkrop/go-testing/test>
 
 
 ### Why parameterized test?

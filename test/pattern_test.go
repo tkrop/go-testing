@@ -510,6 +510,60 @@ func TestCast(t *testing.T) {
 	})
 }
 
+type firstParams struct {
+	input  string
+	expect int
+}
+
+var firstTestCases = map[string]firstParams{
+	"valid integer": {
+		input:  "42",
+		expect: 42,
+	},
+	"invalid integer": {
+		input: "invalid",
+	},
+}
+
+func TestFirst(t *testing.T) {
+	test.Map(t, firstTestCases).Run(func(t test.Test, param firstParams) {
+		// When
+		actual := test.First(strconv.Atoi(param.input))
+
+		// Then
+		assert.Equal(t, param.expect, actual)
+	})
+}
+
+type secondParams struct {
+	input  string
+	expect error
+}
+
+var secondTestCases = map[string]secondParams{
+	"valid integer": {
+		input: "42",
+	},
+	"invalid integer": {
+		input: "invalid",
+		expect: &strconv.NumError{
+			Func: "Atoi",
+			Num:  "invalid",
+			Err:  strconv.ErrSyntax,
+		},
+	},
+}
+
+func TestSecond(t *testing.T) {
+	test.Map(t, secondTestCases).Run(func(t test.Test, param secondParams) {
+		// When
+		actual := test.Second(strconv.Atoi(param.input))
+
+		// Then
+		assert.Equal(t, param.expect, actual)
+	})
+}
+
 type recoverParams struct {
 	setup  any
 	expect test.Expect

@@ -56,6 +56,11 @@ func Cast[T any](arg any) T {
 // others arguments. The method allows to write concise test setup code.
 func First[T any](arg T, _ ...any) T { return arg }
 
+// Second is a convenience method that returns the second argument of a
+// function while swallowing all other arguments. The method allows to focus a
+// test on the second argument returned.
+func Second[T any](_ any, arg T, _ ...any) T { return arg }
+
 // Recover is a convenience method to be used in deferred calls to verify that
 // a panic occurred with the expected panic response. The function creates a
 // test failure if no panic occurred or the panic response does not match the
@@ -71,12 +76,6 @@ func Recover(t Test, expect any) {
 
 // TODO: consider following convenience methods:
 //
-// // Check is a convenience method that returns the second argument and swallows
-// // the first used to focus a test on the second.
-// func Check[T any](swallowed any, check T) T {
-// 	return check
-// }
-
 // // Ok is a convenience method to check whether the second boolean argument is
 // // `true` while returning the first argument. If the boolean argument is
 // // `false`, the method panics.

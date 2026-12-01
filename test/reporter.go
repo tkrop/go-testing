@@ -259,7 +259,7 @@ func (r *Recorder) Panic(arg any) *gomock.Call {
 
 // Panic creates a validation method call setup for a panic. It allows to match
 // the panic object, which usually is an error and alternatively the error
-// string representing the error, since runtime errors may be irreproducible.
+// string representing the error, since runtime errors may be non-reproducible.
 func Panic(arg any) mock.SetupFunc {
 	return func(mocks *mock.Mocks) any {
 		return mock.Get(mocks, NewValidator).EXPECT().
