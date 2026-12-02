@@ -9,6 +9,9 @@ full networking and observation features of [`gock`][gock-h2non] and requires
 manual transport interception setup, however, the interface is mainly
 compatible.
 
+[gock]: <https://pkg.go.dev/github.com/tkrop/go-testing/gock>
+[gock-h2non]: <https://pkg.go.dev/github.com/h2non/gock>
+
 
 ## Example usage
 
@@ -90,6 +93,8 @@ that you can just request the controller via the [`gomock`][gomock] constructor
 is `1`. So you can skip writing `Times(1)` and only use `Times(n)`, when you
 need to increase the request cardinality.
 
+[gomock]: <https://go.uber.org/mock>
+
 
 ## Migration from Gock
 
@@ -157,6 +162,8 @@ As a last resort, you can also intercept the `http.DefaultTransport`, however,
 this is not advised, since it will destroy the test isolation that is goal of
 this controller framework. In this case you should use [`gock`][gock] directly.
 
+[resty]: <https://github.com/go-resty/resty>
+
 
 ## Integration with `mock`-framework
 
@@ -210,13 +217,11 @@ func GockCall(
 **Note:** While this already nicely integrates the mock controller creation,
 call setup, and call validation, it currently provides no support for call
 order validation as [`gomock`][gomock] supports it. As a consequence, the
-call functions must not return the [`gock.Response`][gock] for further use.
+call functions must not return the [`gock.Response`][gock-resp] for further
+use.
 
 
-[gock]: <https://pkg.go.dev/github.com/tkrop/go-testing/gock>
 [gock-new]: <https://pkg.go.dev/github.com/tkrop/go-testing/gock#NewGock>
 [gock-ctrl]: <https://pkg.go.dev/github.com/tkrop/go-testing/gock#Controller>
-[gock-h2non]: <https://github.com/h2non/gock>
 [mock-get]: <https://pkg.go.dev/github.com/tkrop/go-testing/mock#Get>
-[gomock]: <https://go.uber.org/mock>
-[resty]: <https://github.com/go-resty/resty>
+[gock-resp]: <https://pkg.go.dev/github.com/tkrop/go-testing/gock#Response>

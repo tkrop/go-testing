@@ -1,5 +1,8 @@
 # Package testing/reflect
 
+The [`reflect`](.) package provides helpers to access private fields of
+objects that are not accessible otherwise using reflection.
+
 Setting up tests and comparing test results is most efficient, when you can
 directly set up and compare the actual test and result objects. However, this
 is sometimes prevented by objects not being open for construction and having
@@ -26,7 +29,7 @@ to access, i.e. read and write, private fields of objects using reflection.
 [getter]: <https://pkg.go.dev/github.com/tkrop/go-testing/reflect#NewGetter>
 [setter]: <https://pkg.go.dev/github.com/tkrop/go-testing/reflect#NewSetter>
 [accessor]: <https://pkg.go.dev/github.com/tkrop/go-testing/reflect#NewAccessor>
-[finder]: <>
+[finder]: <https://pkg.go.dev/github.com/tkrop/go-testing/reflect#NewFinder>
 
 
 ## Example usage

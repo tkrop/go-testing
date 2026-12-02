@@ -1,11 +1,11 @@
 # Package testing/perm
 
-The [`perm`] package provides a small framework to simplify tests based on
+The [`perm`](.) package provides a small framework to simplify tests based on
 permutations of a test parameter. This is helpful when a test input must be
 checked in all known orders with differing outcomes depending on the order.
 
-This was mainly developed to validate the setup functions of the [mock](../mock)
-framework, but may be useful in other use cases.
+This was mainly developed to validate the setup functions of the
+[mock](../mock) framework, but may be useful in other use cases.
 
 
 ## Standard permutation pattern

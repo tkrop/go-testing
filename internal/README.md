@@ -1,8 +1,8 @@
 # Internal utils
 
-The `internal` packages contain all the helpful generic solutions developed to
-support the functionality of the [`go-testing`][go-testing] framework, but are
-not supposed to be exported and used by others.
+The [`internal`](.) packages contain all the helpful generic solutions
+developed to support the functionality of the [`go-testing`][go-testing]
+framework, but are not supposed to be exported and used by others.
 
 The `internal` packages consist of the following sub-packages:
 

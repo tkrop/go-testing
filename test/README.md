@@ -1,12 +1,12 @@
 # Package testing/test
 
-The [`test`][test] package provides a small but sophisticated framework to
+The [`test`](.) package provides a small but sophisticated framework to
 isolate the test execution and safely check whether a test succeeds or fails as
 expected. In combination with the [`mock`](../mock) package it ensures, that a
 test finishes reliably and reports its failure, even if a system under test is
 spawning go-routines or panics.
 
-To accomplish this, the [`test`][test] package supports a lean common test
+To accomplish this, the [`test`](.) package supports a lean common test
 [`Factory`][factory] for parameterized test creating the common, isolating test
 [`Context`][context] running in parallel. Besides functions for setting up
 timeouts and cleaning up test resources, the test [`Factory`][factory] also
@@ -19,15 +19,14 @@ parameter set ([`test.Param`][param]), a slice of test parameter sets
 ([`test.Map`][map] - idiomatic pattern). The tests are started by calling the
 [`Run`][factory], [`RunSeq`][factory], or [`Benchmark`][factory] methods that
 with the exception of the last accept a simple test function as input, using a
-[`test.Test`][itest] interface compatible with most other extensions, e.g.
+[`test.Test`][test] interface compatible with most other extensions, e.g.
 [`gomock`][gomock].
 
 
-[test]: <https://pkg.go.dev/github.com/tkrop/go-testing/test>
 [param]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Param>
 [slice]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Slice>
 [map]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Map>
-[itest]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Test>
+[test]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Test>
 [factory]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
 [context]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Context>
 [filter]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#FilterFunc>
@@ -90,7 +89,7 @@ func TestUnit(t *testing.T) {
 ```
 
 This creates and starts a lean test [`Context`][context] using the common
-[`Test`][itest] interface, that isolates test execution and intercepts all
+[`Test`][test] interface, that isolates test execution and intercepts all
 failures (including panics), to either forward or suppress them.
 
 **Note:** See [Parallel tests requirements](..#parallel-tests-requirements)
@@ -128,13 +127,16 @@ Last the [`Factory`][factory] setup offers a method to systematically
 [`Prefix`][prefix] test case names to structure tests into logic groups and
 label them for statistical tools, e.g. [`benchstat`][benchstat].
 
+[timeout]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
+[stop-early]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
+[cleanup]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
 [prefix]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
 [benchstat]: <https://pkg.go.dev/golang.org/x/perf/cmd/benchstat>
 
 
 ### Filter functions
 
-The [`test`][test] package supports the following default filter functions:
+The [`test`](.) package supports the following default filter functions:
 
 * [`test.All()`][all] — filter that filters all test cases.
 * [`test.None()`][none] — filter that filters no test case at all.
@@ -144,20 +146,28 @@ The [`test`][test] package supports the following default filter functions:
   of wrapped filters.
 * [`test.Or(filter...)`][or] — filter for a logical `or` on a variable list of
   wrapped filters.
-* [`Xor(filter...)`][xor] — filter for a logical `xor` (exclusive `or`) on a
-  variable list of wrapped filters.
-* `test.Implies(filter...)` — a convenience filter for a logical implication.
-  It can also be expressed by `Or(Not(filter),And(filter...))`.
-* `test.Pattern(regex)` — filter for selecting test cases by normalized test
-  case names using a regular expression.
-* `test.OS(name)` — filter for selecting operating system specific test cases
-  by system name.
-* `test.Arch(name)` — filter for selecting processor architecture specific test
-  cases by architecture name.
+* [`test.Xor(filter...)`][xor] — filter for a logical `xor` (exclusive `or`) on
+  a variable list of wrapped filters.
+* [`test.Implies(filter...)`][implies] — a convenience filter for a logical
+  `implies` operation. It can also be expressed by
+  `Or(Not(filter),And(filter...))`.
+* [`test.Pattern(regex)`][pattern] — filter for selecting test cases by
+  normalized test case names using a regular expression.
+* [`test.OS(name)`][os] — filter for selecting operating system specific test
+  cases by system name.
+* [`test.Arch(name)`][arch] — filter for selecting processor architecture
+  specific test cases by architecture name.
 
-[timeout]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
-[stop-early]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
-[cleanup]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Factory>
+[all]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#All>
+[none]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#None>
+[not]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Not>
+[and]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#And>
+[or]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Or>
+[xor]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Xor>
+[implies]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Implies>
+[pattern]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Pattern>
+[os]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#OS>
+[arch]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Arch>
 
 
 ## Manual isolated test setup
@@ -309,6 +319,8 @@ Currently, the package supports two _out-of-the-box_ test patterns:
    panic result in simple test scenarios where [`test.Panic(any)`][panic] is
    not applicable.
 
+[panic]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Panic>
+
 
 ### Main method test pattern
 
@@ -385,17 +397,19 @@ func TestPanic(t *testing.T) {
 }
 ```
 
+[recover]: <https://pkg.go.dev/github.com/tkrop/go-testing/test#Recover>
+
 
 ## Parameterized benchmark setup
 
-The [`test`][test] package also supports a consistent pattern for setting up
+The [`test`](.) package also supports a consistent pattern for setting up
 parameterized benchmarks with two minor changes:
 
 1. Since `*testing.B` is missing a small number of functions of the
-   [`test.Test`][itest] interface abstraction, it must be wrapped using
+   [`test.Test`][test] interface abstraction, it must be wrapped using
    [`test.Benchmark`][benchmark].
 2. Since running of benchmarks is slightly different, the benchmark is executed
-   using [`Benchmark`][bench] supporting the special two-phase parameterized
+   using [`test.Benchmark`][benchmark] supporting the special two-phase
    [`BenchmarkFunc`][bench-func] function needed in this case. The first phase
    is used for setup, while the second is used to run the benchmark loop.
 
@@ -484,6 +498,15 @@ benchstat -row /test -col /method file.bench
 [bench-func]: <https://pkg.go.dev/github.com/tkrop/go-testing@/test#BenchmarkFunc>
 
 
+## Clock abstraction
+
+The `test.Clock` interface makes code that reads the current time easy to
+test. Use `test.NewClock()` for system time, `test.NewFixClock(now)` for a
+fixed instant, `test.NewMutableClock(now)` when a test needs to advance time
+with `Add`, or `test.NewSeqClock(times...)` to return predefined times in
+order. A sequence clock repeats its last time after the sequence is exhausted.
+
+
 ## Convenience functions
 
 The test package contains a number of convenience functions to simplify the
@@ -498,6 +521,9 @@ currently supported:
   converts a literal value into a pointer.
 * `test.First[T](T, ...any)` - a convenience method for fluent test case setup
   that extracts the first value of a response ignoring the others.
+* `test.Second[T](any, T, ...any) T` - extracts the second value of a
+    multi-value response while ignoring the others, e.g.
+    `test.Second(strconv.Atoi(input))` to select the parse error.
 
 Please also have a look at the convenience functions provided by the
 [reflect](../reflect) package, that allows you to fluently access non-exported
